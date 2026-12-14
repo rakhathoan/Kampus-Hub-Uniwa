@@ -84,3 +84,5 @@ Mahasiswa    N ─── N Mata Kuliah (melalui KRS)
 ## Catatan
 
 Data aplikasi sementara masih disimpan di memori server. Saat server restart, perubahan CRUD kembali ke data awal.
+
+Saat dibuka melalui GitHub Pages, aplikasi otomatis memakai mode demo berbasis `localStorage` karena GitHub Pages tidak dapat menjalankan server Express. Login akun demo dan fitur CRUD tetap dapat dicoba pada browser, tetapi data demo hanya tersimpan di browser tersebut.
