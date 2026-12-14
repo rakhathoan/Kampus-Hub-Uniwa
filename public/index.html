@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KampusHub UNIWA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="auth-page" class="auth-layout">
+    <section class="brand-panel">
+      <img src="logo-uniwa.png" alt="Logo Universitas Wahidiyah Kediri" class="campus-logo" />
+      <h1>KampusHub<br />Sistem Informasi Mahasiswa</h1>
+      <p class="brand-copy">Kelola data akademik, profil mahasiswa, dan Kartu Studi Semester dalam satu tempat.</p>
+    </section>
+    <section class="auth-panel">
+      <div class="form-wrap">
+        <p class="eyeline">Portal akademik UNIWA</p>
+        <h2>Masuk ke akun</h2>
+        <p class="muted">Admin kelola data. Mahasiswa akses profil dan KRS.</p>
+        <form id="login-form">
+          <label>Email atau NIM<input id="identity" required placeholder="admin@uniwa.ac.id atau NIM" /></label>
+          <label>Password<input id="login-password" required type="password" placeholder="Masukkan password" /></label>
+          <button type="submit">Masuk</button>
+        </form>
+        <p class="form-message" id="login-message"></p>
+        <div class="demo-note"><strong>Akun demo</strong><br />Admin: admin@uniwa.ac.id / admin123<br />Mahasiswa: 202400101 / mahasiswa123</div>
+        <button class="text-button" id="open-register">Belum punya akun? Registrasi mahasiswa</button>
+        <button class="text-button public-link" id="open-public-news">Lihat berita kampus</button>
+      </div>
+      <div class="form-wrap hidden" id="register-wrap">
+        <button class="back-button" id="close-register">← Kembali ke login</button>
+        <p class="eyeline">Registrasi mahasiswa</p>
+        <h2>Buat akun</h2>
+        <form id="register-form">
+          <label>NIM<input name="nim" required /></label>
+          <label>Nama lengkap<input name="name" required /></label>
+          <label>Email<input name="email" type="email" required /></label>
+          <label>Jurusan<input name="major" required /></label>
+          <label>Password<input name="password" type="password" minlength="6" required /></label>
+          <button type="submit">Daftar</button>
+        </form>
+        <p class="form-message" id="register-message"></p>
+      </div>
+    </section>
+  </main>
+
+  <main id="public-news-page" class="public-news hidden">
+    <header class="public-top"><div class="app-mark"><img src="logo-uniwa.png" alt="Logo UNIWA" /><span>KampusHub<small>Universitas Wahidiyah Kediri</small></span></div><button class="secondary" id="close-public-news">Kembali</button></header>
+    <section class="public-hero"><h1>Berita kampus</h1><p>Informasi akademik dan kegiatan Universitas Wahidiyah Kediri.</p></section>
+    <section class="news-grid" id="public-news-list"></section>
+  </main>
+
+  <main id="app-page" class="app hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="app-mark"><img src="logo-uniwa.png" alt="" /><span>KampusHub<small>UNIWA Kediri</small></span></div>
+      <div class="scope">Akademik 2026/2027</div>
+      <nav id="nav"></nav>
+      <div class="side-bottom"><span id="account-name"></span><button class="text-button" id="logout">Keluar</button></div>
+    </aside>
+    <section class="workspace">
+      <header class="mobile-bar"><button id="menu-toggle" aria-label="Buka menu">Menu</button><strong id="mobile-title">KampusHub</strong><button id="mobile-logout">Keluar</button></header>
+      <div id="view"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
