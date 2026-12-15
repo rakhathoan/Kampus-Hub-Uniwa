@@ -12,6 +12,7 @@ Sistem informasi mahasiswa Universitas Wahidiyah Kediri. Dibangun dengan Express
 - Dashboard mahasiswa: mata kuliah diambil, SKS, dan detail pertemuan
 - Admin CRUD berita kampus
 - Halaman berita publik
+- Forum aktivitas: pengguna membuat post dan mengomentari post pengguna lain
 - Logo UNIWA dan tampilan mobile responsif
 
 ## Teknologi
@@ -66,6 +67,8 @@ Mahasiswa    N ─── N Mata Kuliah (melalui KRS)
 | `/api/admin/krs` | Admin | Daftar atau batalkan KRS mahasiswa |
 | `/api/admin/berita` | Admin | CRUD berita |
 | `GET /api/mahasiswa/mata-kuliah` | Mahasiswa | Mata kuliah dan pertemuan mahasiswa |
+| `GET, POST /api/forum/posts` | Pengguna login | Lihat dan buat post aktivitas |
+| `POST /api/forum/posts/:id/comments` | Pengguna login | Tambah komentar pada post |
 
 ## Struktur Proyek
 

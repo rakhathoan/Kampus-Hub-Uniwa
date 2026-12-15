@@ -36,6 +36,10 @@ const news = [
   { id: 1, title: 'Pembayaran UKT semester ganjil dibuka', excerpt: 'Mahasiswa dapat melakukan pembayaran UKT melalui kanal resmi universitas.', content: 'Pembayaran UKT semester ganjil telah dibuka. Pastikan melakukan pembayaran sebelum batas waktu yang ditentukan.', publishedAt: '2026-08-12' },
   { id: 2, title: 'Jadwal perkuliahan semester ganjil', excerpt: 'Perkuliahan aktif dimulai pada pertengahan September 2026.', content: 'Jadwal perkuliahan dapat dilihat pada sistem akademik. Hubungi program studi jika terdapat jadwal yang berbenturan.', publishedAt: '2026-08-28' }
 ];
+const forumPosts = [
+  { id: 1, userId: 2, author: 'Bagas Pratama', faculty: 'Sistem Informasi', activity: 'Hari ini kelompok kami selesai membuat prototype untuk tugas aplikasi kampus. Terima kasih untuk teman-teman yang sudah membantu!', createdAt: '2026-12-15T07:30:00.000Z', comments: [{ id: 1, userId: 1, author: 'Aulia Rahma', text: 'Keren, semoga presentasinya lancar!', createdAt: '2026-12-15T08:05:00.000Z' }] },
+  { id: 2, userId: 3, author: 'Citra Maharani', faculty: 'Manajemen', activity: 'Baru selesai ikut kegiatan bersih-bersih taman kampus. Seru bisa berkegiatan bareng teman-teman lintas fakultas.', createdAt: '2026-12-15T04:15:00.000Z', comments: [{ id: 1, userId: 2, author: 'Bagas Pratama', text: 'Mantap, kegiatan positif seperti ini harus rutin.', createdAt: '2026-12-15T05:00:00.000Z' }] }
+];
 
 const nextId = (items) => Math.max(0, ...items.map((item) => item.id)) + 1;
 const safeStudent = (student) => { const { password, ...data } = student; return data; };
@@ -50,6 +54,10 @@ app.post('/api/auth/login', async (req, res) => { const { identity, password } =
 
 app.get('/api/news', (req, res) => res.json([...news].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))));
 app.get('/api/news/:id', (req, res) => { const item = news.find((row) => row.id === Number(req.params.id)); if (!item) return res.status(404).json({ message: 'Berita tidak ditemukan.' }); res.json(item); });
+
+app.get('/api/forum/posts', auth(), (req, res) => res.json([...forumPosts].sort((a, b) => b.createdAt.localeCompare(a.createdAt))));
+app.post('/api/forum/posts', auth(), (req, res) => { const { activity } = req.body; if (!String(activity || '').trim()) return res.status(400).json({ message: 'Aktivitas tidak boleh kosong.' }); const student = students.find((item) => item.id === req.user.id); const item = { id: nextId(forumPosts), userId: req.user.id, author: req.user.name, faculty: student?.major || 'Admin Akademik', activity: activity.trim(), createdAt: new Date().toISOString(), comments: [] }; forumPosts.push(item); res.status(201).json(item); });
+app.post('/api/forum/posts/:id/comments', auth(), (req, res) => { const post = forumPosts.find((item) => item.id === Number(req.params.id)); const { text } = req.body; if (!post) return res.status(404).json({ message: 'Postingan tidak ditemukan.' }); if (!String(text || '').trim()) return res.status(400).json({ message: 'Komentar tidak boleh kosong.' }); const comment = { id: nextId(post.comments), userId: req.user.id, author: req.user.name, text: text.trim(), createdAt: new Date().toISOString() }; post.comments.push(comment); res.status(201).json(comment); });
 
 app.get('/api/admin/mahasiswa', auth('admin'), (req, res) => res.json(students.map(safeStudent)));
 app.post('/api/admin/mahasiswa', auth('admin'), async (req, res) => { const { nim, name, email, major, semester = 1, status = 'Aktif', password = 'mahasiswa123' } = req.body; if (!valid(req.body, ['nim', 'name', 'email', 'major'])) return res.status(400).json({ message: 'Data mahasiswa belum lengkap.' }); if (students.some((item) => item.nim === nim)) return res.status(409).json({ message: 'NIM sudah digunakan.' }); const student = { id: nextId(students), nim, name, email, major, semester: Number(semester), status, password: await bcrypt.hash(password, 10) }; students.push(student); res.status(201).json(safeStudent(student)); });
